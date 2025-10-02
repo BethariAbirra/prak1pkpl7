@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warungin - Toko Sembako Online | Bayar di Tempat</title>
+    <meta name="description" content="Pesan sembako, bahan pokok, dan kebutuhan rumah tangga secara online. Bayar di tempat (COD) saat barang sampai. Pengiriman cepat!" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <i class="fas fa-store-alt"></i> </a>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#consultation">Layanan Chat</a></li>
+                    <li><a href="#about" onclick="window.showAbout()">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                
+                <div id="authButtons" class="flex gap-1">
+                    <button class="btn btn-secondary" id="loginBtn" data-show-modal="loginModal">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn btn-primary" id="registerBtn" data-show-modal="registerModal">
+                        <i class="fas fa-user-plus"></i> Daftar
+                    </button>
+                </div>
+                
+                <div id="userButtons" class="d-flex flex-wrap gap-2 align-items-center hidden">
+                    <div class="floating-menu">
+                        <button id="userDashboardBtn" class="modern-btn">
+                            <i class="fas fa-user"></i>
+                            <span>Profil (<span id="userNameMini">toni</span>)</span>
+                        </button>
+        
+                        <button id="cartBtn" class="modern-btn position-relative">
+                            <i class="fas fa-shopping-basket"></i>
+                            <span>Keranjang</span>
+                            <span 
+                                id="cartItemCount" 
+                                class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill"
+                            >0</span>
+                        </button>
+                    </div>
+        
+                    <button 
+                        id="logoutBtn" 
+                        class="btn btn-danger rounded-pill shadow-sm d-flex align-items-center gap-2 px-3"
+                    >
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div id="alertContainer"></div> 
+        
+        <section class="stats mt-0 mb-4">
+            <div class="stat-card">
+                <div class="stat-number" id="totalUsers">50+</div>
+                <div class="stat-label">Pelanggan Setia</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalItems">5+</div>
+                <div class="stat-label">Jenis Sembako</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalOrders">35+</div>
+                <div class="stat-label">Order Terkirim</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="avgDelivery">2 Jam</div>
+                <div class="stat-label">Pengiriman Lokal Rata-rata</div>
+            </div>
+        </section>
+
+        <section class="hero" id="home">
+            <h1 class="mb-2">🛒 WARUNG-IN AJA BOSS</h1>
+            <p>Dapatkan beras, minyak, gula, dan kebutuhan harian lainnya dengan harga grosir. Layanan COD (Bayar di Tempat) tersedia!</p>
+            <div class="hero-actions pb-0">
+                <a href="#products" class="btn btn-primary btn-lg" onclick="window.scrollToProducts()">
+                    <i class="fas fa-cart-shopping"></i> Mulai Belanja Sekarang
+                </a>
+                <a href="#consultation" class="btn btn-outline btn-lg">
+                    <i class="fas fa-headset"></i> Hubungi Layanan
+                </a>
+            </div>
+        </section>
+        
+        <section class="section" id="products">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-boxes"></i> Katalog Sembako & Kebutuhan Harian</h2>
+            </div>
+            <div class="filter-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" id="filterAllBtn" onclick="filterItems('all')">
+                        <i class="fas fa-th-large"></i> Semua Produk
+                    </button>
+                    <button class="filter-tab" id="filterRiceBtn" onclick="filterItems('rice')">
+                        <i class="fas fa-rice-bowl"></i> Beras & Pokok
+                    </button>
+                    <button class="filter-tab" id="filterOilBtn" onclick="filterItems('oil')">
+                        <i class="fas fa-oil-can"></i> Minyak & Gula
+                    </button>
+                    <button class="filter-tab" id="filterNoodleBtn" onclick="filterItems('noodle')">
+                        <i class="fas fa-bowl-food"></i> Mie Instan & Kaleng
+                    </button>
+                    <button class="filter-tab" id="filterCleaningBtn" onclick="filterItems('cleaning')">
+                        <i class="fas fa-broom"></i> Pembersih
+                    </button>
+                </div>
+                <select class="sort-select" id="sortItemsSelect">
+                    <option value="">Urutkan Berdasarkan</option>
+                    <option value="price_low">Harga: Termurah</option>
+                    <option value="price_high">Harga: Termahal</option>
+                    <option value="popularity">Populer</option>
+                </select>
+            </div>
+            <div class="items-grid" id="itemsGrid">
+            </div>
+        </section>
+
+        <section class="section" id="consultation">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-headset"></i> Layanan Bantuan Warungin</h2>
+            </div>
+            <p class="text-center mb-3">Ada masalah dengan pesanan atau produk yang dicari tidak ada? Hubungi tim kami!</p>
+            <div class="consultation-actions flex-center">
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-success btn-lg">
+                    <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+                </a>
+                <a href="mailto:support@warungin.com" class="btn btn-secondary btn-lg ml-2">
+                    <i class="fas fa-envelope"></i> Kirim Email
+                </a>
+            </div>
+        </section>
+        
+        <section class="section" id="about" style="display: none;"></section>
+        <section class="section" id="contact" style="display: none;"></section>
+    </div>
+    
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header flex-between mb-2">
+                <h2 class="modal-title"><i class="fas fa-sign-in-alt"></i> Selamat Datang Kembali</h2>
+                <span class="close" id="closeLoginModalBtn" data-close-modal="loginModal">&times;</span>
+            </div>
+            <form class="form flex flex-col" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="Masukkan email Anda" required />
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Masukkan password Anda" required />
+                    <p class="error-message"></p>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-sign-in-alt"></i> Login ke Akun
+                </button>
+                <div class="text-center mt-2">
+                    <span class="muted">Belum punya akun?</span>
+                    <a href="#" id="toRegisterLink" data-hide-modal="loginModal" data-show-modal="registerModal" class="link-accent">Daftar di sini</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header flex-between mb-2">
+                <h2 class="modal-title"><i class="fas fa-user-plus"></i> Gabung dengan Warungin</h2>
+                <span class="close" id="closeRegisterModalBtn" data-close-modal="registerModal">&times;</span>
+            </div>
+            <form class="form flex flex-col" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="registerUsername" class="form-input" placeholder="Pilih Username" required />
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="Masukkan email Anda" required />
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Buat password yang kuat" required />
+                    <p class="error-message"></p>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-user-plus"></i> Buat Akun
+                </button>
+                <div class="text-center mt-2">
+                    <span class="muted">Sudah punya akun?</span>
+                    <a href="#" id="toLoginLink" data-hide-modal="registerModal" data-show-modal="loginModal" class="link-accent">Login di sini</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="profileModal" class="modal">
+        <div class="modal-content large-modal"> 
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-user-circle"></i> Dasbor Akun Anda
+                </h2>
+                <span class="close" id="closeProfileModalBtn" data-close-modal="profileModal">&times;</span>
+            </div>
+            
+            <div class="user-card">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div class="user-info">
+                    <h3 id="userName"></h3>
+                    <p id="userEmail"></p>
+                    <button class="btn btn-outline-primary btn-sm mt-2" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profil
+                    </button>
+                </div>
+            </div>
+            
+            <h2 class="section-title mt-4">Riwayat Pesanan</h2>
+            
+            <div class="filter-controls mb-3 mt-3">
+                <p class="font-bold mb-2">Filter Status:</p>
+                <div class="flex gap-2 flex-wrap">
+                    <button id="filterAllBtn" class="btn btn-secondary btn-sm filter-order-btn active" onclick="window.applyOrderFilter('all')">Semua</button>
+                    <button id="filterPendingBtn" class="btn btn-secondary btn-sm filter-order-btn" onclick="window.applyOrderFilter('pending')">Pending</button>
+                    <button id="filterProcessingBtn" class="btn btn-secondary btn-sm filter-order-btn" onclick="window.applyOrderFilter('processing')">Diproses</button>
+                    <button id="filterCompletedBtn" class="btn btn-secondary btn-sm filter-order-btn" onclick="window.applyOrderFilter('completed')">Selesai</button>
+                    <button id="filterCancelledBtn" class="btn btn-secondary btn-sm filter-order-btn" onclick="window.applyOrderFilter('cancelled')">Dibatalkan</button>
+                </div>
+            </div>
+
+            <div id="ordersContainer" class="orders-history-list">
+                <p class="text-center text-muted">Memuat pesanan...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileEditModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-edit"></i> Edit Data Akun</h2>
+                <span class="close" id="closeProfileEditModalBtn" data-close-modal="profileEditModal">&times;</span>
+            </div>
+
+            <form class="form" id="profileEditForm">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="editUsername" class="form-input" required />
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="editEmail" class="form-input" required />
+                    <p class="error-message"></p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password Baru <small>(Opsional)</small></label>
+                    <input type="password" id="editNewPassword" class="form-input" placeholder="Minimal 6 karakter" />
+                    <p class="error-message"></p>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-3">
+                    <i class="fas fa-save"></i> Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content large-modal"> 
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-shopping-basket"></i> Keranjang Belanja Anda</h2>
+                <span class="close" id="closeCartModalBtn" data-close-modal="cartModal">&times;</span>
+            </div>
+
+            <div id="cartItemsContainer" class="cart-items">
+                <p class="text-center text-muted">Keranjang masih kosong...</p>
+            </div>
+
+            <div id="cartSummary" class="cart-summary">
+                <p class="cart-total">Total: <span id="cartTotal">Rp 0</span></p>
+            </div>
+            
+            <form id="checkoutForm" class="form mt-3">
+                
+                <fieldset class="form-section">
+                    <legend class="modal-subtitle">
+                        <i class="fas fa-user-check"></i> Data Pemesan
+                    </legend>
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap Penerima</label>
+                        <input type="text" id="receiverNameInput" class="form-input" placeholder="Nama lengkap penerima barang" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="emailInput">Email</label> <input type="email" id="emailInput" class="form-input" placeholder="contoh@domain.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nomor HP Aktif (WA)</label>
+                        <input type="tel" id="phoneInput" class="form-input" placeholder="081234567890" required />
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend class="modal-subtitle">
+                        <i class="fas fa-map-marker-alt"></i> Detail Alamat Pengiriman
+                    </legend>
+                    <div class="form-group">
+                        <label class="form-label" for="provinceSelect">Provinsi</label>
+                        <select id="provinceSelect" class="form-input" required> <option value="" disabled selected>Pilih Provinsi</option>
+                            <option value="aceh">Aceh</option>
+                            <option value="sumatera_utara">Sumatera Utara</option>
+                            <option value="jawa_barat">Jawa Barat</option>
+                            <option value="jawa_tengah">Jawa Tengah</option>
+                            <option value="jawa_timur">Jawa Timur</option>
+                            <option value="dki_jakarta">DKI Jakarta</option>
+                            <option value="bali">Bali</option>
+                            <option value="papua">Papua</option>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kota/Kabupaten</label>
+                        <input type="text" id="cityInput" class="form-input" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kecamatan</label>
+                        <input type="text" id="districtInput" class="form-input" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Alamat Lengkap</label>
+                        <textarea id="addressInput" class="form-input" placeholder="Jalan, RT/RW, Patokan, Kode Pos" required></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend class="modal-subtitle">
+                        <i class="fas fa-cash-register"></i> Pembayaran & Catatan
+                    </legend>
+                    <div class="form-group">
+                        <label class="form-label">Catatan Tambahan (Opsional)</label>
+                        <input type="text" id="notesInput" class="form-input" placeholder="Contoh: Kirim sore hari" />
+                    </div>
+                    <div class="payment-box">
+                        <label class="form-label"><i class="fas fa-truck-loading"></i> Metode Pembayaran</label>
+                        <p><b>Bayar di Tempat (COD)</p>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-3">
+                    <i class="fas fa-truck-fast"></i> Konfirmasi Pesanan COD
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <div id="purchaseConfirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header flex-between mb-2">
+                <h2 class="modal-title"><i class="fas fa-check-circle"></i> Pesanan Diterima!</h2>
+                <span class="close" id="closePurchaseConfirmModalBtn" data-close-modal="purchaseConfirmModal">&times;</span>
+            </div>
+            <p class="mb-2">Terima kasih! Pesanan Anda telah kami terima dan akan segera diproses untuk dikirim. **Siapkan pembayaran saat kurir tiba.**</p>
+            <div id="purchaseSummary" class="border-top pt-2">
+                </div>
+            <button class="btn btn-primary w-100 mt-2" id="closePurchaseConfirmModalBtn2">
+                <i class="fas fa-home"></i> Kembali ke Home
+            </button>
+        </div>
+    </div>
+
+    <div id="orderDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header flex-between mb-2">
+                <h2 class="modal-title"><i class="fas fa-receipt"></i> Detail Pesanan<span id="detailOrderId"></span></h2>
+                <span class="close" id="closeOrderDetailModalBtn" data-close-modal="orderDetailModal">&times;</span>
+            </div>
+            <div id="orderDetailContent">
+                <p class="text-center muted">Memuat detail pesanan...</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3><i class="fas fa-cart-arrow-down"></i> Warungin</h3>
+                <p>Kebutuhan harian cepat sampai, bayar di tempat.</p>
+            </div>
+            <div class="footer-col"><h4>Navigasi</h4><ul><li><a href="#home">Home</a></li><li><a href="#products">Katalog Sembako</a></li><li><a href="#consultation">Layanan Chat</a></li><li><a href="#about" onclick="window.showAbout()">Tentang Kami</a></li></ul></div>
+            <div class="footer-col"><h4>Informasi</h4><ul><li><a href="#">Cara Pesan</a></li><li><a href="#">Kebijakan Pengembalian</a></li><li><a href="#">FAQ</a></li><li><a href="#">Blog Tips Hemat</a></li></ul></div>
+            <div class="footer-col"><h4>Hubungi Kami</h4><p><i class="fas fa-envelope"></i> support@warungin.com</p><p><i class="fas fa-phone"></i> +62 812-3456-7890</p><p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p></div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Warungin. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script type="module" src="js/app.js"></script> 
+</body>
+</html>

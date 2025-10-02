@@ -1,0 +1,148 @@
+[
+  {
+    "id": 1759239980452,
+    "userId": 1759236812814,
+    "username": "ell",
+    "receiverName": "3245",
+    "deliveryAddress": "dsfdg",
+    "contactPhone": "082173161381738",
+    "deliveryProvince": "sadsfdg",
+    "deliveryCity": "dfsd",
+    "deliveryDistrict": "dafsg",
+    "notes": "ddg",
+    "items": [
+      {
+        "itemId": 102,
+        "name": "Minyak Goreng 2L",
+        "price": 32500,
+        "quantity": 1,
+        "category": "oil"
+      },
+      {
+        "itemId": 101,
+        "name": "Beras Cap Mawar 5kg",
+        "price": 65000,
+        "quantity": 1,
+        "category": "rice"
+      },
+      {
+        "itemId": 103,
+        "name": "Mie Instan Rasa Soto (Dus)",
+        "price": 125000,
+        "quantity": 2,
+        "category": "noodle"
+      },
+      {
+        "itemId": 104,
+        "name": "Deterjen Bubuk 1kg",
+        "price": 28000,
+        "quantity": 1,
+        "category": "cleaning"
+      }
+    ],
+    "totalAmount": 375500,
+    "status": "completed",
+    "paymentMethod": "COD",
+    "createdAt": "2025-09-30T13:46:20.454Z",
+    "updatedAt": "2025-09-30T13:47:25.068Z"
+  },
+  {
+    "id": 1759320486723,
+    "userId": 1759318473889,
+    "username": "toni",
+    "receiverName": "3q4et",
+    "deliveryAddress": "sadfs",
+    "contactPhone": "09999928283",
+    "deliveryProvince": "vfdgbfh",
+    "deliveryCity": "dsf",
+    "deliveryDistrict": "dafs",
+    "notes": "afdg",
+    "items": [
+      {
+        "itemId": 102,
+        "name": "Minyak Goreng 2L",
+        "price": 32500,
+        "quantity": 1,
+        "category": "oil"
+      },
+      {
+        "itemId": 103,
+        "name": "Mie Instan Rasa Soto (Dus)",
+        "price": 12500,
+        "quantity": 1,
+        "category": "noodle"
+      }
+    ],
+    "totalAmount": 45000,
+    "status": "processing",
+    "paymentMethod": "COD",
+    "createdAt": "2025-10-01T12:08:06.725Z",
+    "updatedAt": "2025-10-01T12:09:08.664Z"
+  },
+  {
+    "id": 1759334408932,
+    "userId": 1759318473889,
+    "username": "toni",
+    "receiverName": "asaddaf",
+    "deliveryAddress": "efw",
+    "contactPhone": "0812323273188",
+    "deliveryProvince": "wfe",
+    "deliveryCity": "wefw",
+    "deliveryDistrict": "edqf",
+    "notes": "efwrg",
+    "items": [
+      {
+        "itemId": 103,
+        "name": "Mie Instan Rasa Soto (Dus)",
+        "price": 12500,
+        "quantity": 1,
+        "category": "noodle"
+      },
+      {
+        "itemId": 105,
+        "name": "Kopi Bubuk Premium 100gr",
+        "price": 15000,
+        "quantity": 1,
+        "category": "snack"
+      }
+    ],
+    "totalAmount": 27500,
+    "status": "pending",
+    "paymentMethod": "COD",
+    "createdAt": "2025-10-01T16:00:08.946Z"
+  },
+  {
+    "id": 1759400190534,
+    "userId": 1759399670838,
+    "username": "abel",
+    "receiverName": "abel",
+    "contactEmail": "abel@gmail.com",
+    "contactPhone": "081283783",
+    "deliveryProvince": "jawa_barat",
+    "deliveryCity": "ewfreaf",
+    "deliveryDistrict": "eqrwt",
+    "deliveryAddress": "erwte",
+    "notes": "werg",
+    "items": [
+      {
+        "itemId": 101,
+        "name": "Beras Cap Mawar 5kg",
+        "price": 65000,
+        "quantity": 1,
+        "category": "rice"
+      },
+      {
+        "itemId": 102,
+        "name": "Minyak Goreng 2L",
+        "price": 32500,
+        "quantity": 1,
+        "category": "oil"
+      }
+    ],
+    "totalAmount": 97500,
+    "status": "completed",
+    "paymentMethod": "COD",
+    "createdAt": "2025-10-02T10:16:30.535Z",
+    "updatedAt": "2025-10-02T10:20:55.990Z"
+  }
+]

@@ -1,0 +1,45 @@
+[
+  {
+    "id": 101,
+    "category": "rice",
+    "name": "Beras Cap Mawar 5kg",
+    "price": 65000,
+    "description": "Beras pulen kualitas premium.",
+    "image": "https://th.bing.com/th/id/OIP.lt-rZdQcF05SVqJUIe9SIQHaHa?w=199&h=199&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "originalPrice": 70000,
+    "badge": "PROMO",
+    "updatedAt": "2025-10-02T10:31:46.376Z"
+  },
+  {
+    "id": 102,
+    "category": "oil",
+    "name": "Minyak Goreng 2L",
+    "price": 32500,
+    "description": "Minyak sawit murni, harga hemat.",
+    "image": "https://cf.shopee.co.id/file/70300cdf0753a65bc1872971599c0f6e"
+  },
+  {
+    "id": 103,
+    "category": "noodle",
+    "name": "Mie Instan Rasa Soto (Dus)",
+    "price": 12500,
+    "description": "Satu dus isi 10 bungkus mie instan.",
+    "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/97/MTA-7724176/indomie_indomie_rasa_soto_mie_1_dus_full01_b69oggc3.jpg"
+  },
+  {
+    "id": 104,
+    "category": "cleaning",
+    "name": "Deterjen Bubuk 1kg",
+    "price": 28000,
+    "description": "Deterjen anti noda, wangi segar.",
+    "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/MTA-1540169/rinso_rinso-matic-67199874-top-load-polybag-deterjen-bubuk--1-kg-_full05.jpg"
+  },
+  {
+    "id": 105,
+    "category": "snack",
+    "name": "Kopi Bubuk Premium 100gr",
+    "price": 15000,
+    "description": "Kopi hitam bubuk, aroma kuat.",
+    "image": "https://down-id.img.susercontent.com/file/id-11134207-7r992-lrxuq7lx9mw7bb"
+  }
+]

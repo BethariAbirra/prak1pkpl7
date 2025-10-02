@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "username": "AdminWarung",
+    "email": "admin@warungin.com",
+    "password": "$2a$10$Uf.VW0Toq.4SOjYMDGVIJeiQL1TPVCf8C2q1sObGz4Jw8.RuG24kC",
+    "role": "admin",
+    "createdAt": "2025-09-30T12:49:43.338Z"
+  },
+  {
+    "id": 1759236812814,
+    "username": "ell",
+    "email": "ell@gmail.com",
+    "password": "$2a$10$HlFNuzjq.helbjW7RWzeH.bNroSVMHrcnGjCVDM7Zn.yEoLgdeqBu",
+    "role": "user",
+    "createdAt": "2025-09-30T12:53:32.814Z",
+    "updatedAt": "2025-09-30T13:44:40.490Z"
+  },
+  {
+    "id": 1759318473889,
+    "username": "toni",
+    "email": "hujan@gmail.com",
+    "password": "$2a$10$67dkiVPQlqIEqnDTdFYXa.Pym2tqUYbw51hqxxnOCihIx5QHHcorS",
+    "role": "user",
+    "createdAt": "2025-10-01T11:34:33.889Z",
+    "updatedAt": "2025-10-01T11:59:16.393Z"
+  },
+  {
+    "id": 1759399670838,
+    "username": "abel",
+    "email": "abel@gmail.com",
+    "password": "$2a$10$FTfb1CCAxuP93.UegAs/fOvLZjpKF/hcKlxXGvnIbS5gGu3a/xage",
+    "role": "user",
+    "createdAt": "2025-10-02T10:07:50.838Z"
+  }
+]
